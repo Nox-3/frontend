@@ -1,0 +1,113 @@
+[
+    {
+        "id": "e45f7e6b.e2528",
+        "type": "tab",
+        "label": "BrazilAPI Endpoints",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "a1b2c3d4.e5f678",
+        "type": "http in",
+        "z": "e45f7e6b.e2528",
+        "name": "GET /brokers",
+        "url": "/brokers",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 150,
+        "y": 100,
+        "wires": [
+            [
+                "b1c2d3e4.f5g6h7"
+            ]
+        ]
+    },
+    {
+        "id": "b1c2d3e4.f5g6h7",
+        "type": "http request",
+        "z": "e45f7e6b.e2528",
+        "name": "Get Brokers from BrazilAPI",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://brasilapi.com.br/api/cvm/corretoras/v1",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "authType": "",
+        "x": 500,
+        "y": 120,
+        "wires": [
+            [
+                "d1e2f3g4.h5i6j7"
+            ]
+        ]
+    },
+    {
+        "id": "d1e2f3g4.h5i6j7",
+        "type": "http response",
+        "z": "e45f7e6b.e2528",
+        "name": "Broker Response",
+        "statusCode": "200",
+        "headers": {
+            "content-type": "application/json"
+        },
+        "x": 990,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "a2b3c4d5.e6f789",
+        "type": "http in",
+        "z": "e45f7e6b.e2528",
+        "name": "GET /cep/:zipcode",
+        "url": "/cep/:zipcode",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 160,
+        "y": 200,
+        "wires": [
+            [
+                "b2c3d4e5.f6g7h8"
+            ]
+        ]
+    },
+    {
+        "id": "b2c3d4e5.f6g7h8",
+        "type": "http request",
+        "z": "e45f7e6b.e2528",
+        "name": "Get CEP from BrazilAPI",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://brasilapi.com.br/api/cep/v2/{{req.params.zipcode}}",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 370,
+        "y": 200,
+        "wires": [
+            [
+                "d2e3f4g5.h6i7j8"
+            ]
+        ]
+    },
+    {
+        "id": "d2e3f4g5.h6i7j8",
+        "type": "http response",
+        "z": "e45f7e6b.e2528",
+        "d": true,
+        "name": "CEP Response",
+        "statusCode": "200",
+        "headers": {},
+        "x": 640,
+        "y": 200,
+        "wires": []
+    }
+]
